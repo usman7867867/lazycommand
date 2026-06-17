@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+    <title>USMAN DEVELOPER | Termux Command Hub</title>
+    <style>
+        /* ----- RESET & BASE ----- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(ellipse at 20% 30%, #0f1a2f, #070b14);
+            font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            position: relative;
+        }
+
+        /* ----- MAIN CARD (premium glass) ----- */
+        .command-container {
+            max-width: 960px;
+            width: 100%;
+            background: rgba(12, 20, 38, 0.72);
+            backdrop-filter: blur(16px) saturate(1.3);
+            border-radius: 2.8rem;
+            border: 1px solid rgba(100, 180, 255, 0.25);
+            box-shadow: 0 30px 55px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.03) inset;
+            padding: 2.2rem 2rem 2rem;
+            transition: all 0.25s ease;
+            animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes fadeUp {
+            0% {
+                opacity: 0;
+                transform: translateY(30px) scale(0.98);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* ----- BRAND HEADER ----- */
+        .brand {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.8rem 1.2rem;
+            margin-bottom: 1.8rem;
+            padding-bottom: 1.2rem;
+            border-bottom: 2px solid rgba(56, 189, 248, 0.3);
+        }
+        .brand h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #f0f9ff, #93c9ff, #38bdf8);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.4px;
+        }
+        .brand h1 small {
+            font-weight: 300;
+            font-size: 1rem;
+            background: none;
+            color: #8aa4d8;
+            margin-left: 0.5rem;
+        }
+        .badge-premium {
+            background: rgba(56, 189, 248, 0.15);
+            padding: 0.3rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #7dd3fc;
+            border: 0.5px solid #38bdf860;
+            backdrop-filter: blur(4px);
+            letter-spacing: 0.3px;
+        }
+
+        /* ----- DESCRIPTION ----- */
+        .desc {
+            background: rgba(0, 0, 0, 0.35);
+            border-radius: 1.4rem;
+            padding: 0.9rem 1.5rem;
+            margin-bottom: 2rem;
+            font-size: 0.92rem;
+            color: #c7d9f0;
+            border-left: 5px solid #38bdf8;
+            backdrop-filter: blur(4px);
+            line-height: 1.5;
+        }
+        .desc strong {
+            color: #7bc5ff;
+        }
+
+        /* ----- COMMAND LIST ----- */
+        .command-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .command-card {
+            background: rgba(8, 16, 30, 0.65);
+            border-radius: 1.2rem;
+            padding: 0.9rem 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.8rem 1rem;
+            border: 1px solid rgba(56, 189, 248, 0.15);
+            backdrop-filter: blur(4px);
+            transition: transform 0.18s, border-color 0.25s, box-shadow 0.25s;
+        }
+        .command-card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(56, 189, 248, 0.55);
+            box-shadow: 0 10px 22px -12px rgba(0, 0, 0, 0.7);
+        }
+
+        .command-text {
+            font-family: 'JetBrains Mono', 'Fira Code', monospace;
+            font-size: 0.85rem;
+            background: #070d18;
+            padding: 0.5rem 1rem;
+            border-radius: 1rem;
+            color: #b9e6ff;
+            word-break: break-all;
+            flex: 1 1 200px;
+            border: 1px solid #1e2f47;
+            letter-spacing: 0.1px;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+        .command-text:active {
+            background: #0d1a2b;
+            transform: scale(0.99);
+        }
+
+        .copy-btn {
+            background: linear-gradient(105deg, #1b2a4a, #0f1a30);
+            border: none;
+            padding: 0.5rem 1.4rem;
+            border-radius: 2rem;
+            font-weight: 600;
+            font-size: 0.78rem;
+            color: #dfe9f5;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+            font-family: inherit;
+            backdrop-filter: blur(5px);
+            border: 0.5px solid #38bdf860;
+            flex-shrink: 0;
+        }
+        .copy-btn i {
+            font-style: normal;
+            font-size: 1rem;
+        }
+        .copy-btn:hover {
+            background: linear-gradient(105deg, #2a3f6a, #1a2a4a);
+            color: #ffffff;
+            border-color: #38bdf8;
+            box-shadow: 0 0 14px rgba(56, 189, 248, 0.25);
+            transform: scale(0.97);
+        }
+        .copy-btn:active {
+            transform: scale(0.94);
+        }
+
+        /* ----- TOAST ----- */
+        .toast-msg {
+            position: fixed;
+            bottom: 28px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #0e1a2ed9;
+            backdrop-filter: blur(14px);
+            color: #d6edff;
+            padding: 0.7rem 2rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            border: 1px solid #38bdf8;
+            z-index: 200;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            font-family: monospace;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        /* ----- WELCOME POPUP (premium) ----- */
+        .overlay-popup {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 1;
+            transition: opacity 0.35s ease;
+        }
+        .overlay-popup.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .popup-card {
+            background: linear-gradient(160deg, #121f38, #091020);
+            max-width: 480px;
+            width: 88%;
+            border-radius: 2.2rem;
+            border: 1px solid rgba(56, 189, 248, 0.5);
+            box-shadow: 0 40px 60px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+            padding: 2.2rem 1.8rem 2rem;
+            position: relative;
+            text-align: center;
+            animation: popIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        @keyframes popIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.92) translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .close-cross {
+            position: absolute;
+            top: 16px;
+            right: 20px;
+            font-size: 1.9rem;
+            font-weight: 300;
+            color: #b0caf0;
+            cursor: pointer;
+            transition: all 0.2s;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.03);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s, background 0.2s;
+        }
+        .close-cross.show-close {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .close-cross:hover {
+            background: #ff4d6d20;
+            color: #ffa6b9;
+            transform: rotate(90deg) scale(1.05);
+        }
+
+        .popup-icon {
+            font-size: 3.2rem;
+            margin-bottom: 0.3rem;
+        }
+        .popup-card h2 {
+            font-size: 2.1rem;
+            background: linear-gradient(120deg, #ffffff, #7bc5ff);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin: 0.2rem 0 0.6rem;
+            font-weight: 700;
+        }
+        .popup-message {
+            color: #c7ddf5;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin: 1rem 0;
+            text-align: left;
+            padding: 0 0.2rem;
+        }
+        .popup-message ul {
+            list-style: none;
+            padding: 0;
+            margin: 0.6rem 0 0.2rem;
+        }
+        .popup-message ul li {
+            padding: 0.2rem 0 0.2rem 1.4rem;
+            position: relative;
+            font-size: 0.88rem;
+            color: #b6d0ec;
+        }
+        .popup-message ul li::before {
+            content: "▹";
+            position: absolute;
+            left: 0;
+            color: #38bdf8;
+            font-weight: 700;
+        }
+        .official-badge {
+            background: #1f3a6080;
+            display: inline-block;
+            padding: 0.3rem 1.3rem;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            color: #90ccff;
+            margin-top: 0.6rem;
+            border: 0.5px solid #38bdf840;
+        }
+
+        /* ----- FOOTER ----- */
+        .footer-note {
+            margin-top: 2rem;
+            text-align: center;
+            font-size: 0.7rem;
+            color: #3b5c7a;
+            letter-spacing: 0.2px;
+        }
+
+        /* ----- RESPONSIVE ----- */
+        @media (max-width: 650px) {
+            .command-container {
+                padding: 1.4rem;
+                border-radius: 2rem;
+            }
+            .brand h1 {
+                font-size: 1.5rem;
+            }
+            .command-text {
+                font-size: 0.72rem;
+                padding: 0.4rem 0.8rem;
+            }
+            .copy-btn {
+                padding: 0.4rem 1rem;
+                font-size: 0.7rem;
+            }
+            .popup-card {
+                padding: 1.8rem 1.2rem;
+            }
+        }
+
+        /* scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #38bdf880;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ====== MAIN COMMAND CONTAINER ====== -->
+    <div class="command-container">
+        <div class="brand">
+            <h1>USMAN DEVELOPER <small>✦ termux pro</small></h1>
+            <div class="badge-premium">⚡ OFFICIAL COMMANDS</div>
+        </div>
+
+        <div class="desc">
+            <strong>USMAN DEVELOPER</strong> — The following commands are officially provided for Termux setup &amp; Lazyscript deployment.<br />
+            Click any command to copy it instantly.
+        </div>
+
+        <div class="command-list">
+            <!-- 1 -->
+            <div class="command-card">
+                <div class="command-text" data-cmd="pkg update && pkg upgrade -y">pkg update && pkg upgrade -y</div>
+                <button class="copy-btn" data-cmd="pkg update && pkg upgrade -y"><i>📋</i> COPY</button>
+            </div>
+            <!-- 2 -->
+            <div class="command-card">
+                <div class="command-text" data-cmd="pkg install git python2 curl wget net-tools dnsutils traceroute whois nmap termux-api -y">pkg install git python2 curl wget net-tools dnsutils traceroute whois nmap termux-api -y</div>
+                <button class="copy-btn" data-cmd="pkg install git python2 curl wget net-tools dnsutils traceroute whois nmap termux-api -y"><i>📋</i> COPY</button>
+            </div>
+            <!-- 3 -->
+            <div class="command-card">
+                <div class="command-text" data-cmd="git clone https://github.com/TechnicalMujeeb/Termux-Lazyscript">git clone https://github.com/TechnicalMujeeb/Termux-Lazyscript</div>
+                <button class="copy-btn" data-cmd="git clone https://github.com/TechnicalMujeeb/Termux-Lazyscript"><i>📋</i> COPY</button>
+            </div>
+            <!-- 4 -->
+            <div class="command-card">
+                <div class="command-text" data-cmd="cd Termux-Lazyscript">cd Termux-Lazyscript</div>
+                <button class="copy-btn" data-cmd="cd Termux-Lazyscript"><i>📋</i> COPY</button>
+            </div>
+            <!-- 5 -->
+            <div class="command-card">
+                <div class="command-text" data-cmd="chmod +x setup.sh">chmod +x setup.sh</div>
+                <button class="copy-btn" data-cmd="chmod +x setup.sh"><i>📋</i> COPY</button>
+            </div>
+            <!-- 6 -->
+            <div class="command-card">
+                <div class="command-text" data-cmd="sh setup.sh">sh setup.sh</div>
+                <button class="copy-btn" data-cmd="sh setup.sh"><i>📋</i> COPY</button>
+            </div>
+            <!-- 7 -->
+            <div class="command-card">
+                <div class="command-text" data-cmd="python2 ls.py">python2 ls.py</div>
+                <button class="copy-btn" data-cmd="python2 ls.py"><i>📋</i> COPY</button>
+            </div>
+        </div>
+
+        <div class="footer-note">
+            🛡️ USMAN DEVELOPER · premium command interface · copy with confidence
+        </div>
+    </div>
+
+    <!-- ====== TOAST ====== -->
+    <div id="toastMsg" class="toast-msg">✅ Copied!</div>
+
+    <!-- ====== WELCOME POPUP ====== -->
+    <div id="welcomeOverlay" class="overlay-popup">
+        <div class="popup-card">
+            <div id="closeCrossBtn" class="close-cross">✕</div>
+            <div class="popup-icon">🧰🚀</div>
+            <h2>WELCOME</h2>
+            <div class="popup-message">
+                <strong style="color:#7bc5ff;">USMAN DEVELOPER</strong> — official Termux command pack.<br /><br />
+                <strong>📘 English Translation:</strong>
+                <ul>
+                    <li><strong>pkg update &amp;&amp; upgrade</strong> — update package lists &amp; upgrade all</li>
+                    <li><strong>pkg install ...</strong> — install essential tools (git, python2, curl, wget, net-tools, dnsutils, traceroute, whois, nmap, termux-api)</li>
+                    <li><strong>git clone</strong> — clone the Termux-Lazyscript repository</li>
+                    <li><strong>cd Termux-Lazyscript</strong> — navigate into the cloned folder</li>
+                    <li><strong>chmod +x setup.sh</strong> — make the setup script executable</li>
+                    <li><strong>sh setup.sh</strong> — run the setup script</li>
+                    <li><strong>python2 ls.py</strong> — launch the Lazyscript tool</li>
+                </ul>
+                <div style="margin-top:0.8rem;font-size:0.85rem;color:#a0bee0;">
+                    ⚠️ Use only for authorized security &amp; educational purposes.
+                </div>
+            </div>
+            <div class="official-badge">✦ USMAN DEVELOPER OFFICIAL ✦</div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            'use strict';
+
+            // ---------- POPUP : cross appears after 5s ----------
+            const overlay = document.getElementById('welcomeOverlay');
+            const closeCross = document.getElementById('closeCrossBtn');
+            let crossTimeout;
+
+            function showCross() {
+                if (closeCross) closeCross.classList.add('show-close');
+            }
+
+            crossTimeout = setTimeout(showCross, 5000);
+
+            function closePopup() {
+                if (overlay) {
+                    overlay.classList.add('hidden');
+                    setTimeout(() => {
+                        overlay.style.display = 'none';
+                        overlay.remove();
+                    }, 350);
+                }
+                if (crossTimeout) clearTimeout(crossTimeout);
+            }
+
+            if (closeCross) {
+                closeCross.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    closePopup();
+                });
+            }
+
+            // optional: click on backdrop closes only after cross visible
+            if (overlay) {
+                overlay.addEventListener('click', function(e) {
+                    if (e.target === overlay && closeCross && closeCross.classList.contains('show-close')) {
+                        closePopup();
+                    }
+                });
+            }
+
+            // ---------- COPY FUNCTIONALITY ----------
+            const toast = document.getElementById('toastMsg');
+            let toastTimer;
+
+            function showToast(msg) {
+                if (toastTimer) clearTimeout(toastTimer);
+                toast.textContent = msg || '✅ Copied!';
+                toast.style.opacity = '1';
+                toastTimer = setTimeout(() => {
+                    toast.style.opacity = '0';
+                }, 2000);
+            }
+
+            async function copyCommand(text, btn) {
+                try {
+                    await navigator.clipboard.writeText(text);
+                    showToast(`📋 Copied: ${text.substring(0, 40)}${text.length > 40 ? '…' : ''}`);
+                    if (btn) {
+                        const orig = btn.innerHTML;
+                        btn.innerHTML = '<i>✓</i> COPIED!';
+                        setTimeout(() => { btn.innerHTML = orig; }, 900);
+                    }
+                } catch (_) {
+                    // fallback
+                    const ta = document.createElement('textarea');
+                    ta.value = text;
+                    document.body.appendChild(ta);
+                    ta.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(ta);
+                    showToast(`📋 Copied: ${text.substring(0, 40)}…`);
+                    if (btn) {
+                        const orig = btn.innerHTML;
+                        btn.innerHTML = '<i>✓</i> COPIED!';
+                        setTimeout(() => { btn.innerHTML = orig; }, 900);
+                    }
+                }
+            }
+
+            // --- copy buttons ---
+            document.querySelectorAll('.copy-btn').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const cmd = this.getAttribute('data-cmd');
+                    if (cmd) copyCommand(cmd, this);
+                });
+            });
+
+            // --- click on command-text to copy ---
+            document.querySelectorAll('.command-text').forEach(el => {
+                el.addEventListener('click', function() {
+                    const cmd = this.getAttribute('data-cmd') || this.textContent.trim();
+                    const card = this.closest('.command-card');
+                    const btn = card ? card.querySelector('.copy-btn') : null;
+                    copyCommand(cmd, btn);
+                });
+                el.title = 'Click to copy';
+            });
+
+            // add small extra style
+            const style = document.createElement('style');
+            style.textContent = `
+                .command-text:hover { background: #0e1a2e; border-color: #38bdf860; }
+            `;
+            document.head.appendChild(style);
+
+            console.log('USMAN DEVELOPER · Termux Command Hub ready');
+        })();
+    </script>
+</body>
+</html>
